@@ -1,0 +1,14 @@
+[
+  {
+    "role": "admin",
+    "email": "admin@example.com",
+    "password": "change-me-in-env",
+    "displayName": "Test Admin"
+  },
+  {
+    "role": "user",
+    "email": "user@example.com",
+    "password": "change-me-in-env",
+    "displayName": "Test User"
+  }
+]

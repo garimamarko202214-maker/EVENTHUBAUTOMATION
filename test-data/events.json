@@ -1,0 +1,29 @@
+[
+  {
+    "title": "QA Summit 2026",
+    "description": "Annual summit for QA engineers and automation architects.",
+    "location": "Online",
+    "startDate": "2026-09-15",
+    "endDate": "2026-09-16",
+    "category": "Conference",
+    "capacity": 500
+  },
+  {
+    "title": "Playwright Deep Dive",
+    "description": "Hands-on workshop covering advanced Playwright patterns.",
+    "location": "Online",
+    "startDate": "2026-10-05",
+    "endDate": "2026-10-05",
+    "category": "Workshop",
+    "capacity": 50
+  },
+  {
+    "title": "Open Source Meetup",
+    "description": "Lightning talks and networking for OSS contributors.",
+    "location": "Bangalore, IN",
+    "startDate": "2026-11-20",
+    "endDate": "2026-11-20",
+    "category": "Meetup",
+    "capacity": 120
+  }
+]
