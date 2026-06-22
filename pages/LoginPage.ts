@@ -13,7 +13,13 @@ export class LoginPage extends BasePage {
   private readonly passwordInput = this.page.getByLabel(/^password$/i).first();
   private readonly submitButton = this.page.getByRole('button', { name: /^log\s*in$|^sign\s*in$/i }).first();
   private readonly signupLink = this.page.getByRole('link', { name: /sign\s*up|create account/i }).first();
-  private readonly errorAlert = this.page.getByRole('alert').first();
+  // Scope the error alert to the login form so it does not match the
+  // Next.js <div role="alert" id="__next-route-announcer__"> that is
+  // rendered on every route. The AUT renders the announcer with
+  // role="alert" and aria-live="assertive", so a page-level getByRole('alert')
+  // always resolves to that empty div and any toBeHidden() check is
+  // tautologically false. Scoping to the form excludes the announcer.
+  private readonly errorAlert = this.page.locator('form').getByRole('alert');
 
   constructor(page: Page) {
     super(page);

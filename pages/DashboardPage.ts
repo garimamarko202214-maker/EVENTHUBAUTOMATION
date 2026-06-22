@@ -16,8 +16,13 @@ export class DashboardPage extends BasePage {
   private readonly greeting = this.page.getByRole('heading', { level: 1 }).first();
   private readonly createEventButton = this.page.getByRole('button', { name: /create event|new event/i }).first();
   private readonly browseEventsLink = this.page.getByRole('link', { name: /browse events|all events/i }).first();
-  private readonly accountMenuButton = this.page.getByRole('button', { name: /account|profile|menu/i }).first();
-  private readonly signOutButton = this.page.getByRole('button', { name: /log\s*out|sign\s*out/i }).first();
+  // The post-login header on the live AUT exposes a "Logout" button
+  // directly (verified against the running app) — there is no
+  // account-menu trigger to open first. The previous regex
+  // /account|profile|menu/i matched nothing and timed out.
+  private readonly accountMenuButton = this.page.getByRole('button', { name: /^admin$/i });
+  // Sign-out is the visible "Logout" button in the header.
+  private readonly signOutButton = this.page.getByRole('button', { name: /^log\s*out$|^sign\s*out$/i });
   private readonly myEventsRegion = this.page.getByRole('region', { name: /my events|registered/i }).first();
 
   constructor(page: Page) {
@@ -30,6 +35,10 @@ export class DashboardPage extends BasePage {
 
   getMyEvents(): Locator {
     return this.myEventsRegion;
+  }
+
+  getSignOutButton(): Locator {
+    return this.signOutButton;
   }
 
   getAccountMenuButton(): Locator {
@@ -64,7 +73,8 @@ export class DashboardPage extends BasePage {
 
   async signOut(): Promise<void> {
     await this.step('Sign out', async () => {
-      await this.openAccountMenu();
+      // The "Logout" button is visible directly in the post-login header;
+      // no menu trigger to open first.
       await this.signOutButton.click();
     });
   }

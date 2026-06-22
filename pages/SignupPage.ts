@@ -14,7 +14,9 @@ export class SignupPage extends BasePage {
   private readonly confirmPasswordInput = this.page.getByLabel(/confirm password|repeat password/i).first();
   private readonly submitButton = this.page.getByRole('button', { name: /sign\s*up|create account|register/i }).first();
   private readonly loginLink = this.page.getByRole('link', { name: /log\s*in|sign\s*in/i }).first();
-  private readonly errorAlert = this.page.getByRole('alert').first();
+  // Same scope-to-form rule as LoginPage.errorAlert: avoid the Next.js
+  // <div role="alert" id="__next-route-announcer__"> on every route.
+  private readonly errorAlert = this.page.locator('form').getByRole('alert');
 
   constructor(page: Page) {
     super(page);
